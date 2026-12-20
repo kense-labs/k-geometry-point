@@ -1,0 +1,21 @@
+package {
+    name = "geometry_point"
+    version = "0.1.0"
+    license = "MIT"
+    edition = "2026"
+    description = "K1821 K 空间点集操作 (行业与生态 / 计算几何与工程图)"
+}
+toolchain { version = ">=0.8.5" }
+dependencies {}
+dev_dependencies {}
+build { entry = "geometry_point.k" output = "build" }
+test { directory = "tests" }
+verification { directory = "verification" }
+tasks {
+    fmt = "k format ."
+    check = "k check --locked"
+    test = "k test --offline --locked"
+    verify = "k verify"
+    build = "k build --offline --locked"
+    ci = ["k audit", "k check --locked", "k test --offline --locked", "k verify", "k build --offline --locked", "k publish --dry-run"]
+}
