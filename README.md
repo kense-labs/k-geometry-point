@@ -1,6 +1,6 @@
 # k-geometry-point
 
-K1821 · 空间点集操作 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1821 · 空间点集操作 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 三维空间点云仿射变换（缩放、平移与质心/包围盒汇总），拒绝空点集或零缩放退化变换。
 
@@ -11,7 +11,7 @@ K1821 · 空间点集操作 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geometry_point;`：
 
 ```sh
-k add kense-labs/k-geometry-point --version "^0.1.0"
+k add kense-labs/k-geometry-point --version "^0.1.1"
 k lock
 k audit
 ```
