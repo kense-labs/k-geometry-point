@@ -16,5 +16,11 @@ fn main() {
     c2.xs[0] = 5;
     let r2 = geometry_point::transform_cloud(c2, -1, 10, 0, 0);
     assert(r2.ok && r2.centroid_x == 5 && r2.span_x == 0);
+
+    var empty_c = geometry_point::PointCloud { n: 0, .. };
+    let b1 = geometry_point::transform_cloud(empty_c, 1, 0, 0, 0);
+    assert(!b1.ok && b1.rc == 1);
+    assert(geometry_point::point_diagnostic(0) == "ok");
+    assert(geometry_point::point_diagnostic(1) == "empty_or_oversized_point_cloud");
     print("E2E OK");
 }
