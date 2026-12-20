@@ -1,4 +1,4 @@
-namespace core;
+namespace geometry_point_core;
 
 import std;
 

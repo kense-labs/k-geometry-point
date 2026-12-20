@@ -1,7 +1,7 @@
 namespace geometry_point;
 
 import std;
-import .internal.core;
+import .internal.geometry_point_core;
 
 struct PointCloud {
     n:  i64     = 0,
@@ -36,9 +36,9 @@ fn transform_cloud(c: PointCloud&, scale: i64, dx: i64, dy: i64, dz: i64) -> Clo
     var sx:    i64 = 0; var sy: i64 = 0; var sz: i64 = 0;
     var min_x: i64 = 0; var max_x: i64 = 0;
     for i in 0..c.n {
-        let nx = core::apply_scale_shift(c.xs[i], scale, dx);
-        let ny = core::apply_scale_shift(c.ys[i], scale, dy);
-        let nz = core::apply_scale_shift(c.zs[i], scale, dz);
+        let nx = geometry_point_core::apply_scale_shift(c.xs[i], scale, dx);
+        let ny = geometry_point_core::apply_scale_shift(c.ys[i], scale, dy);
+        let nz = geometry_point_core::apply_scale_shift(c.zs[i], scale, dz);
         c.xs[i] = nx; c.ys[i] = ny; c.zs[i] = nz;
         sx += nx; sy += ny; sz += nz;
         if i == 0 { min_x = nx; max_x = nx; }
