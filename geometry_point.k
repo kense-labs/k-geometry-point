@@ -20,13 +20,13 @@ struct CloudSummary {
     span_x:     i64  = 0,
 }
 
-fn point_diagnostic(rc: i64) -> const u8[:] {
+inline fn point_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_or_oversized_point_cloud"; }
     return "degenerate_or_out_of_range_scale";
 }
 
-fn transform_cloud(c: PointCloud&, scale: i64, dx: i64, dy: i64, dz: i64) -> CloudSummary {
+inline fn transform_cloud(c: PointCloud&, scale: i64, dx: i64, dy: i64, dz: i64) -> CloudSummary {
     if c.n <= 0 || c.n > 16 {
         return CloudSummary { ok: false, rc: 1, .. };
     }
@@ -35,11 +35,13 @@ fn transform_cloud(c: PointCloud&, scale: i64, dx: i64, dy: i64, dz: i64) -> Clo
     }
     var sx:    i64 = 0; var sy: i64 = 0; var sz: i64 = 0;
     var min_x: i64 = 0; var max_x: i64 = 0;
-    for i in 0..c.n {
-        let nx = geometry_point_core::apply_scale_shift(c.xs[i], scale, dx);
-        let ny = geometry_point_core::apply_scale_shift(c.ys[i], scale, dy);
-        let nz = geometry_point_core::apply_scale_shift(c.zs[i], scale, dz);
-        c.xs[i] = nx; c.ys[i] = ny; c.zs[i] = nz;
+    let n = c.n;
+    for i in 0..n {
+        let ii = i & 15;
+        let nx = geometry_point_core::apply_scale_shift(c.xs[ii], scale, dx);
+        let ny = geometry_point_core::apply_scale_shift(c.ys[ii], scale, dy);
+        let nz = geometry_point_core::apply_scale_shift(c.zs[ii], scale, dz);
+        c.xs[ii] = nx; c.ys[ii] = ny; c.zs[ii] = nz;
         sx += nx; sy += ny; sz += nz;
         if i == 0 { min_x = nx; max_x = nx; }
         else {
